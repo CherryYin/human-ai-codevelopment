@@ -1,4 +1,4 @@
-# SDD Starter — 迭代式工具链骨架
+# Human-AI Co-development — SDD 工具链骨架
 
 [![CI](https://github.com/CherryYin/human-ai-codevelopment/actions/workflows/ci.yml/badge.svg)](https://github.com/CherryYin/human-ai-codevelopment/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/github/license/CherryYin/human-ai-codevelopment)](LICENSE)
@@ -11,7 +11,7 @@ SDD 的核心机件（`.specify/` 模板、`.claude/commands/` 斜杠命令、co
 `specify init` 自动生成,不要手搓,也不要和这里的文件冲突。
 
 ```
-sdd-starter/
+human-ai-codevelopment/
 ├── docs/
 │   ├── constitution-seed.md         # 喂给 /speckit.constitution 的原料(不是 live constitution)
 │   ├── adr/                          # 架构决策记录,决策层的 provenance
