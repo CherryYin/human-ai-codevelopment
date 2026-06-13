@@ -1,0 +1,45 @@
+name: ✨ Feature Request
+description: 为骨架提议新组件、新约定、新模板
+labels: ['enhancement']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这是个**骨架模板**,feature request 通常意味着:
+        - 加一个新的 `scripts/` 工具?
+        - 加一个新的 ADR 模板类别?
+        - 改 README 的工作流约定?
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 它解决什么问题
+      description: 用一两句话讲"现在没有这个,我们很痛"
+      validations:
+        required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 提议方案
+      description: 大致怎么改、新增哪些文件、对现有约定有什么影响
+      validations:
+        required: true
+
+  - type: textarea
+    id: alternative
+    attributes:
+      label: 考虑过的替代方案
+      description: 包括"不做"。SDD 的精神:每一处新增都要有 ADR 支撑
+
+  - type: dropdown
+    id: impact
+    attributes:
+      label: 影响面
+      options:
+        - 局部(单个文件)
+        - 影响工作流约定(README 需改)
+        - 影响追溯门禁(spec/REQ 体系)
+        - 破坏性变更
+    validations:
+      required: true

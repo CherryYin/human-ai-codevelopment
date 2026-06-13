@@ -1,0 +1,27 @@
+# GitHub 仓库元数据集中存放
+# 用法:在 GitHub 仓库 Settings → General 里把下面的值对应填入
+# README 顶部徽章已硬编码 CherryYin/human-ai-codevelopment,搬仓库请同步替换
+
+description: >-
+  SDD(Spec-Driven Development)工具链骨架:配套 github/spec-kit 的发散区 /
+  ADR / 图 / 追溯 / CI 层,Claude Code 友好。
+
+topics:
+  - spec-driven-development
+  - spec-kit
+  - architecture-decision-records
+  - traceability
+  - mermaid
+  - excalidraw
+  - claude-code
+  - ai-pair-programming
+  - obsidian
+  - documentation
+
+homepage: ''
+
+# GitHub 自动识别的主语言(此仓库主要是 Markdown 骨架)
+language: Markdown
+
+# Releases 页面要打的 tag 模板(首次发布:git tag v0.1.0)
+release-tag-pattern: 'vMAJOR.MINOR.PATCH'

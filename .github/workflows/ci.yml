@@ -1,0 +1,35 @@
+name: CI
+
+# 起手模板,按项目实际调整。把 spec→test→code 在一次 CI 里串起来。
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Set up Python
+        run: uv python install 3.12
+
+      - name: Install deps
+        run: |
+          if [ -f pyproject.toml ]; then uv sync --all-extras --dev; fi
+
+      - name: Lint (ruff)
+        run: |
+          if [ -f pyproject.toml ]; then uvx ruff check .; else echo "skip: no pyproject.toml"; fi
+
+      - name: Tests (pytest)
+        run: |
+          if [ -d tests ]; then uvx --with pytest pytest -q; else echo "skip: no tests/"; fi
+
+      # 追溯门禁:需求必须有测试覆盖,测试不能引用不存在的需求
+      - name: Traceability gate
+        run: python scripts/check_traceability.py --specs specs --tests tests

@@ -1,0 +1,58 @@
+name: 🐛 Bug Report
+description: 报告骨架本身的 bug(脚本报错、文档错误、CI 异常等)
+labels: ['bug', 'triage']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提 bug 前请确认:
+        - 已读过 README 和对应模块的文档
+        - 在最新版本上复现过
+        - 搜索过已有的 issue,没有重复
+
+  - type: dropdown
+    id: module
+    attributes:
+      label: 受影响的模块
+      options:
+        - scripts/check_traceability.py
+        - .github/workflows/ci.yml
+        - docs/constitution-seed.md
+        - docs/adr/ 模板
+        - diagrams/ 模板
+        - README / 文档
+        - 其他
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. git clone ...
+        2. cd ... && ...
+        3. python scripts/check_traceability.py
+        4. 看到 ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望行为
+      validations:
+        required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际行为 / 报错信息
+      validations:
+        required: true
+
+  - type: input
+    id: env
+    attributes:
+      label: 环境
+      placeholder: macOS 15 / Python 3.12 / Ubuntu 24.04 等

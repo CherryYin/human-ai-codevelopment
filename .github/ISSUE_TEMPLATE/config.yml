@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 使用问题 / 怎么起步
+    url: https://github.com/CherryYin/human-ai-codevelopment/discussions/new?category=q-a
+    about: 这是一个骨架模板,大部分"怎么用"的问题更适合在 Discussions 里讨论
+  - name: 安全漏洞
+    url: https://github.com/CherryYin/human-ai-codevelopment/security/advisories/new
+    about: 请勿公开提 issue,走私密 advisory
