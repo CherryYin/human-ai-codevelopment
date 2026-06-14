@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
-# 一键装齐 Spec Kit + Obsidian 发散区插件。
+# 一键装齐 Spec Kit + Obsidian 发散区 + 个人 PM 层插件。
 #
 # 做这两件事:
 #   1. 装 specify CLI(走 uv),让我们能用 /speckit.* 斜杠命令;
-#   2. 把 docs/ 配成 Obsidian vault,并预装 Excalidraw / Templater / Dataview,
-#      首次打开就能开画、不必手动下插件。
+#   2. 把 docs/ 配成 Obsidian vault,并预装 5 个社区插件:
+#      Excalidraw / Templater / Dataview / Tasks / obsidian-mind-map。
+#      Bases 是 Obsidian 1.9+ 核心插件,装好即可用,所以本脚本不单独装。
+#      **Obsidian 1.9+ 必需** —— 低于此版本 Bases 不可用,个人 PM 层的 dashboard
+#      视图无法渲染。详见 `pm/README.md` 与 `docs/frontmatter-conventions.md`。
 #
 # 用法:
 #   bash scripts/install.sh                    # 装两件事,默认 vault = 仓库根
@@ -40,6 +43,8 @@ PLUGINS=(
   "zsviczian/obsidian-excalidraw-plugin|obsidian-excalidraw-plugin|master"
   "SilentVoid13/Templater|templater-obsidian|master"
   "blacksmithgu/obsidian-dataview|dataview|master"
+  "obsidian-tasks-group/obsidian-tasks|obsidian-tasks|master"
+  "lynchjames/obsidian-mind-map|obsidian-mind-map|master"
 )
 
 # === flags ================================================================
@@ -272,8 +277,8 @@ verify() {
     fail=$((fail+1))
   fi
 
-  # 2. 三个插件 manifest
-  local ids=(obsidian-excalidraw-plugin templater-obsidian dataview)
+  # 2. 五个插件 manifest
+  local ids=(obsidian-excalidraw-plugin templater-obsidian dataview obsidian-tasks obsidian-mind-map)
   local id
   for id in "${ids[@]+"${ids[@]}"}"; do
     if [[ -f "$VAULT/.obsidian/plugins/$id/manifest.json" ]]; then
@@ -291,10 +296,10 @@ verify() {
 import json,sys
 p='$VAULT/.obsidian/community-plugins.json'
 d=json.load(open(p))
-need={'obsidian-excalidraw-plugin','templater-obsidian','dataview'}
+need={'obsidian-excalidraw-plugin','templater-obsidian','dataview','obsidian-tasks','obsidian-mind-map'}
 sys.exit(0 if need.issubset(set(d)) else 1)
 " 2>/dev/null; then
-    log "  [OK]   community-plugins.json 含三个新 id"
+    log "  [OK]   community-plugins.json 含五个新 id"
     ok=$((ok+1))
   else
     log "  [FAIL] community-plugins.json 缺 id"

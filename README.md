@@ -33,7 +33,7 @@ human-ai-codevelopment/
 | uv | 跑 specify CLI | `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
 | Node.js ≥ 18 | Claude Code | nodejs.org / nvm |
 | Claude Code | 开发 agent | `npm install -g @anthropic-ai/claude-code` |
-| Obsidian + Excalidraw 插件 | 发散区 | obsidian.md,社区插件搜 Excalidraw |
+| Obsidian + 社区插件 | 发散区 + 个人 PM 层 | obsidian.md(**≥ 1.9**,需要 Bases 核心插件) |
 
 ---
 
@@ -74,6 +74,12 @@ specify init .                     # 在当前 repo 初始化;交互式会让你
 - 装 Excalidraw 社区插件;新建画布时存为 `docs/sketches/YYYY-MM-DD-主题.excalidraw.md`。
 - **发散区不进收敛门禁**:`.excalidraw` 可以提交存档(记录"为什么没走另一条路"),
   但它不是事实源。只有当想法稳定、被翻译成 spec / Mermaid 后,才算"沉淀"入主干。
+- 个人项目管理(项目 note、任务、daily/weekly 复盘、Bases dashboard)见 `pm/`
+  目录,模板和 dashboard 已配好,设置 Templater 的模板路径为 `pm/Templates/` 即用。
+  元数据约定见 [`docs/frontmatter-conventions.md`](docs/frontmatter-conventions.md)。
+- 个人 PM 层的数据模型是 [`pm/data-model.yaml`](pm/data-model.yaml),
+  改完跑 `python scripts/render_data_model.py` 重新生成
+  [`diagrams/pm-data-model.md`](diagrams/pm-data-model.md);CI 用 `--check` 模式守住「图与源一致」。
 
 ## 5. 图:Mermaid 画收敛,Excalidraw 画发散
 

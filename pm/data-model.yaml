@@ -1,0 +1,170 @@
+# pm/data-model.yaml
+#
+# 个人 PM 层的数据模型 canonical 定义。
+# 改这里后跑:python scripts/render_data_model.py
+# CI 守住:python scripts/render_data_model.py --check
+#
+# 这份文件同时供两个用途:
+#   1. render_data_model.py 读它生成 diagrams/pm-data-model.md
+#   2. PR2 的模板生成器读它生成 pm/Templates/*.md
+# 所以 fields 跟 body_sections 都要写全。
+#
+# 字段类型:
+#   literal   固定字符串值(如 type: project)
+#   enum      有限枚举
+#   string    自由文本
+#   date      YYYY-MM-DD
+#   wikilink  [[...]] 双向链接,target 限定目标实体
+#   list      YAML 数组
+#
+# 关系种类:
+#   fk              硬引用(双向链接),目标 type 在 schema 里
+#   categorization  归类(字符串值),目标不是独立实体
+#   flow            流转(无 schema 字段,纯时间关系)
+
+version: 1
+
+# ============================================================
+# 实体定义
+# ============================================================
+entities:
+  # ----------------------------------------------------------
+  project:
+    description: |
+      一段有起止和目标的工作,对应一个项目 note。
+      状态在 lifecycle 里定义。
+    frontmatter:
+      type:
+        literal: project
+        required: true
+      status:
+        type: enum
+        values: [idea, active, paused, done, archived]
+        default: idea
+        required: true
+      priority:
+        type: enum
+        values: [P0, P1, P2, P3]
+        default: P2
+      area:
+        type: string
+        default: ""
+      start:
+        type: date
+      due:
+        type: date
+      tags:
+        type: list
+        default: [project]
+        required: true
+    body_sections:
+      - heading: 目标
+        required: true
+        prompt: 这个项目要解决什么问题?
+      - heading: 范围
+        required: false
+        prompt: 做哪些 / 不做哪些
+      - heading: 任务
+        required: false
+        dataview_query: |
+          ```dataview
+          TABLE status, priority, due
+          FROM "pm/Projects"
+          WHERE type = "task" AND contains(project, this.file.link)
+          SORT due ASC
+          ```
+      - heading: 链接
+        required: false
+    lifecycle:
+      states: [idea, active, paused, done, archived]
+      initial: idea
+      terminal: [archived]
+      transitions:
+        - { from: idea, to: active, label: 启动 }
+        - { from: active, to: paused, label: 暂停 }
+        - { from: paused, to: active, label: 恢复 }
+        - { from: active, to: done, label: 完成 }
+        - { from: done, to: archived, label: 归档 }
+
+  # ----------------------------------------------------------
+  task:
+    description: |
+      需要承载内容的交付物(设计文档、RFC、方案对比等)。
+      轻量待办用 project note 里的 checkbox,不需独立 task note。
+    frontmatter:
+      type:
+        literal: task
+        required: true
+      project:
+        type: wikilink
+        target: project
+        required: true
+      status:
+        type: enum
+        values: [todo, doing, blocked, done]
+        default: todo
+        required: true
+      priority:
+        type: enum
+        values: [P0, P1, P2, P3]
+        default: P2
+      due:
+        type: date
+    body_sections:
+      - heading: 背景
+        required: false
+      - heading: 方案
+        required: false
+      - heading: 验收
+        required: true
+        prompt: 怎样算做完了?
+    lifecycle:
+      states: [todo, doing, blocked, done]
+      initial: todo
+      terminal: [done]
+      transitions:
+        - { from: todo, to: doing, label: 开始 }
+        - { from: doing, to: blocked, label: 阻塞 }
+        - { from: blocked, to: doing, label: 恢复 }
+        - { from: doing, to: done, label: 完成 }
+
+  # ----------------------------------------------------------
+  inbox:
+    description: |
+      快速捕获 sink。任何随手任务先丢这里,定期分流到 project/task。
+      inbox 没有 status 字段 —— "未分流" 本身就是它的状态。
+    frontmatter:
+      type:
+        literal: inbox
+        required: true
+    body_sections:
+      - heading: 收件箱
+        required: true
+        prompt: 把想到的事丢这里,稍后分流
+    # inbox 没有 lifecycle:不是状态机,是个流
+
+# ============================================================
+# 关系定义
+# ============================================================
+relationships:
+  - kind: fk
+    from: project
+    to: task
+    cardinality: one-to-many
+    via: "task.project (wikilink)"
+    on_delete: orphan
+    note: "project 删了,task 留作孤儿,需手动清理或重新关联"
+
+  - kind: categorization
+    from: project
+    to: area
+    cardinality: many-to-one
+    via: "project.area (string)"
+    note: "AREA 不是独立实体,值是字符串;按 area 字段聚合,bases by-area dashboard 消费这个"
+
+  - kind: flow
+    from: inbox
+    to: [project, task]
+    cardinality: zero-or-one
+    via: "(无 schema 字段)"
+    note: "Inbox 是暂存区,捕获项被分流后迁出;不在 schema 上留 FK,通过人工流程迁移"

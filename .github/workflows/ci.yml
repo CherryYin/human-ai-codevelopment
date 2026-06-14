@@ -33,3 +33,7 @@ jobs:
       # 追溯门禁:需求必须有测试覆盖,测试不能引用不存在的需求
       - name: Traceability gate
         run: python scripts/check_traceability.py --specs specs --tests tests
+
+      # 数据模型图门禁:diagrams/pm-data-model.md 必须与 pm/data-model.yaml 渲染结果一致
+      - name: Data model diagram gate
+        run: uv run python scripts/render_data_model.py --check
