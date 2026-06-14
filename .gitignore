@@ -17,3 +17,6 @@ __pycache__/
 # Obsidian 工作区状态(不要提交个人 UI 状态;.excalidraw / .canvas 内容文件要提交)
 .obsidian/workspace*.json
 .obsidian/cache
+
+# Obsidian vault 内部状态(per-user,不入库;脚本 install.sh 也会维护这条)
+.obsidian/
